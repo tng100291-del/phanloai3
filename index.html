@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ thống Nhận dạng Độ chín Rau Củ Quả</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #f4f4f9;
+            padding: 20px;
+        }
+        h1 { color: #333; margin-bottom: 10px; text-align: center;}
+        #status-message { color: #d9534f; font-weight: bold; margin: 10px 0; }
+        
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin: 5px;
+            transition: background-color 0.3s;
+        }
+        button:hover { background-color: #45a049; }
+        button#pauseButton { background-color: #ff9800; display: none; }
+        
+        #webcam-container {
+            margin-top: 10px;
+            border: 5px solid #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        #label-container { margin-top: 15px; text-align: center; }
+        
+        .info-box {
+            width: 90%;
+            max-width: 400px;
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        #notes-container { border-left: 5px solid #ffc107; display: none; }
+        #nutrition-container { border-left: 5px solid #4CAF50; display: none; }
+        ul { padding-left: 20px; margin: 5px 0; }
+
+        /* CSS CHO KHUNG TÌM KIẾM */
+        #search-container {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+        #search-container h3 { margin-top: 0; color: #2196F3; font-size: 18px; }
+        
+        .search-box { display: flex; gap: 5px; justify-content: center; }
+        #fruitInput { padding: 8px; border: 1px solid #ccc; border-radius: 4px; flex: 1; }
+        .search-box button { background-color: #2196F3; margin: 0; }
+    </style>
+</head>
+<body>
+
+    <h1>Nhận dạng Rau, Củ, Quả</h1>
+    
+    <div id="search-container">
+        <h3>🔍 Tra cứu nhanh Dinh dưỡng</h3>
+        <div class="search-box">
+            <input type="text" id="fruitInput" placeholder="Nhập tên (vd: Chuối, Táo...)" list="fruitList">
+            <button onclick="manualSearch()">Tra cứu</button>
+        </div>
+        <datalist id="fruitList"></datalist>
+        <div id="manual-result" class="info-box" style="display: none; border-left: 5px solid #2196F3;"></div>
+    </div>
+
+    <div id="controls">
+        <button type="button" onclick="init()">Bắt đầu Camera</button>
+        <button id="pauseButton" type="button" onclick="pauseCamera()">Tạm dừng</button>
+    </div>
+
+    <div id="status-message"></div>
+    <div id="webcam-container"></div>
+    <div id="label-container"></div>
+
+    <div id="notes-container" class="info-box"></div>
+    <div id="nutrition-container" class="info-box"></div>
+
+    <footer>
+        <p style="margin-top: 30px; font-size: 14px; color: #555; text-align: center;">
+        © Bài thi KHKT (2025-2026) 
+        </p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+    
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
